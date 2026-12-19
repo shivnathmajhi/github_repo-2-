@@ -1,0 +1,5 @@
+node_modules/
+out/frames*/
+out/*.mp4
+out/*.png
+.DS_Store

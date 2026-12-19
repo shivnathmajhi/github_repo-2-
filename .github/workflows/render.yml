@@ -1,0 +1,20 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: 'video folder', required: true, default: '08_hopper'}
+      audio: {description: 'audio mix path', required: true, default: 'out/audio_mix_b8.wav'}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libnss3 libgbm1 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libasound2t64
+      - name: render
+        run: chmod +x render_video.sh && ./render_video.sh "${{ github.event.inputs.video }}" "${{ github.event.inputs.audio }}" 4
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: "out/*.mp4"}

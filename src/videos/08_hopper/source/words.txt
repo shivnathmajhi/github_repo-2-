@@ -1,0 +1,1 @@
+September 9th 1947 Harvard's Mark II computer kept making errors The team opened it up and found a moth stuck in a relay They taped it into the logbook and wrote First actual case of bug being found Engineers had called faults bugs for decades so it was a joke But Grace Hopper who worked on the Mark II kept retelling the story and it helped make the term famous
